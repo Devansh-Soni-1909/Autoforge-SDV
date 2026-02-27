@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-cyan: #06b6d4;
+  --neon-blue: #3b82f6;
+  --neon-purple: #8b5cf6;
+  --neon-green: #10b981;
+  --neon-amber: #f59e0b;
+  --neon-red: #ef4444;
+  --bg-primary: #020b14;
+  --bg-secondary: #040f1a;
+  --bg-card: rgba(6, 182, 212, 0.05);
+  --border-glow: rgba(6, 182, 212, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 2px; }
+
+/* Glass card */
+.glass-card {
+  background: rgba(4, 15, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.05), inset 0 1px 0 rgba(6, 182, 212, 0.1);
+}
+
+.glass-card-bright {
+  background: rgba(6, 182, 212, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(6, 182, 212, 0.2);
+}
+
+/* Neon text glow */
+.neon-text {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+.neon-text-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Neon border glow */
+.neon-border {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5), inset 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Terminal style */
+.terminal {
+  font-family: 'JetBrains Mono', monospace;
+  background: #000d1a;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* Status badges */
+.badge-passed { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/40; }
+.badge-failed { @apply bg-red-500/20 text-red-400 border border-red-500/40; }
+.badge-running { @apply bg-blue-500/20 text-blue-400 border border-blue-500/40; }
+.badge-warning { @apply bg-amber-500/20 text-amber-400 border border-amber-500/40; }
+
+/* Animated scan line */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  animation: scanline 3s linear infinite;
+  opacity: 0.5;
+}
+
+/* Pulse dot */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Data stream animation */
+@keyframes dataStream {
+  0% { opacity: 0; transform: translateY(-5px); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(5px); }
+}
+
+/* Button glow effect */
+.btn-forge {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
+  border: 1px solid rgba(6, 182, 212, 0.5);
+  color: #06b6d4;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.btn-forge:hover {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(59, 130, 246, 0.3));
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
+  border-color: rgba(6, 182, 212, 0.8);
+}
+
+.btn-forge:active {
+  transform: scale(0.98);
+}
+
+.btn-forge:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* React Flow custom styles */
+.react-flow__background {
+  background: var(--bg-primary) !important;
+}
+
+.react-flow__controls {
+  background: rgba(4, 15, 26, 0.9) !important;
+  border: 1px solid rgba(6, 182, 212, 0.2) !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-color: rgba(6, 182, 212, 0.2) !important;
+  color: #06b6d4 !important;
+  fill: #06b6d4 !important;
+}
